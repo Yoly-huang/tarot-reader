@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>塔罗牌解读 - 探索你的命运</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔮 塔罗牌解读</h1>
+            <p class="subtitle">探索命运，指引人生</p>
+        </header>
+
+        <div id="app">
+            <div id="input-section">
+                <div class="question-box">
+                    <label for="question">请输入你想问的问题：</label>
+                    <textarea id="question" placeholder="例如：我最近的工作运势如何？我和TA的感情会怎样发展？"></textarea>
+                </div>
+
+                <div class="options-box">
+                    <label>选择抽牌方式：</label>
+                    <div class="option-group">
+                        <input type="radio" id="auto" name="draw-type" value="auto" checked>
+                        <label for="auto">智能匹配（根据问题自动选择牌阵）</label>
+                    </div>
+                    <div class="option-group">
+                        <input type="radio" id="manual" name="draw-type" value="manual">
+                        <label for="manual">手动选择牌阵</label>
+                    </div>
+                </div>
+
+                <div id="spread-selector" class="spread-selector hidden">
+                    <label>选择牌阵：</label>
+                    <select id="spread-select">
+                        <option value="single">单张牌阵</option>
+                        <option value="three">三张牌阵（过去-现在-未来）</option>
+                        <option value="celtic">凯尔特十字牌阵</option>
+                        <option value="love">爱情牌阵</option>
+                        <option value="career">事业牌阵</option>
+                    </select>
+                </div>
+
+                <button id="draw-btn" class="draw-btn">开始抽牌</button>
+            </div>
+
+            <div id="loading-section" class="hidden">
+                <div class="loading-animation">
+                    <div class="card-flip"></div>
+                    <p>正在为你解读...</p>
+                </div>
+            </div>
+
+            <div id="result-section" class="hidden">
+                <div class="result-header">
+                    <h2>解读结果</h2>
+                    <button id="new-draw-btn" class="secondary-btn">重新抽牌</button>
+                </div>
+
+                <div class="question-display">
+                    <strong>你的问题：</strong>
+                    <p id="display-question"></p>
+                </div>
+
+                <div class="spread-info">
+                    <strong>使用的牌阵：</strong>
+                    <span id="display-spread"></span>
+                </div>
+
+                <div id="cards-display" class="cards-display"></div>
+
+                <div id="analysis-report" class="analysis-report">
+                    <h3>📊 详细分析报告</h3>
+                    <div id="report-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>⚠️ 塔罗牌解读仅供娱乐参考，请理性对待</p>
+        </footer>
+    </div>
+
+    <script src="tarot-data.js"></script>
+    <script src="spread-system.js"></script>
+    <script src="analyzer.js"></script>
+    <script src="interpreter.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
